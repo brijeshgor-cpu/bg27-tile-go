@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');
 const path=require('path'),fs=require('fs');
 const ROOT=path.join(__dirname,'..'),OUT=path.join(ROOT,'help');
-const URL='file://'+path.join(ROOT,'index.html');
+const URL='file://'+path.join(ROOT,'index.html')+'?play';
 fs.mkdirSync(OUT,{recursive:true});
 
 // tiles: [x, y, player]; players 0 You (pink), 1 Green, 2 Orange, 3 Blue
@@ -16,7 +16,7 @@ function state(tiles,o={}){
 const L=(c,t,h)=>({c,t,h:!!h});
 const MID=[[0,0,0],[1,0,1],[0,1,2],[1,1,3],[2,1,0],[2,0,1],[-1,1,2],[1,2,3],[0,2,0],[2,2,1],[-1,0,2],[1,-1,3],[3,1,0],[0,-1,1],[2,3,2],[-1,2,3]];
 const SHOTS={
-  players:{s:state([]),vp:[1100,760],clip:'#players'},
+  players:{s:state([],{s:{match:{target:30,pts:[10,20,0,10],round:5,start:0,over:false}}}),vp:[1100,760],clip:'#players'},
   place:{s:state([[0,0,1],[1,0,0],[1,1,3],[2,1,2],[0,1,0]],{s:{last:'0,1',log:[L(3,'Blue laid a tile')]}}),vp:[900,640],clip:'board'},
   block:{s:state([[0,0,0],[1,0,0],[2,0,0],[-1,0,3],[1,1,1],[2,1,2],[0,1,3],[3,1,1],[1,-1,2]],{s:{last:'-1,0',log:[L(3,'Blue blocked your 3 in a row',1)]}}),vp:[900,640],clip:'board'},
   threat:{s:state([[0,0,1],[1,0,1],[2,0,1],[3,0,1],[-1,0,0],[1,1,0],[2,1,3],[0,1,2],[3,1,0],[2,-1,2],[1,-1,3]],{s:{last:'3,0',log:[L(1,'Green made 4 in a row',1)]}}),vp:[390,700],clip:'top'},
@@ -44,7 +44,7 @@ const SHOTS={
       if(sh.clip==='board'){const q=await r('#board');clip={x:q.x-6,y:q.y-6,width:q.width+12,height:q.height+12}}
       else if(sh.clip==='full')clip={x:0,y:0,width:sh.vp[0],height:sh.vp[1]};
       else if(sh.clip==='top'){const q=await r('#board'),s=await r('#stage');clip={x:0,y:0,width:sh.vp[0],height:Math.min(sh.vp[1],Math.max(q.y+q.height,s.y+120)+12)}}
-      else if(sh.clip==='buttons'){const a=await r('#undoB'),z=await r('#setB');clip={x:a.x-10,y:a.y-10,width:z.x+z.width-a.x+20,height:a.height+20}}
+      else if(sh.clip==='buttons'){const a=await r('#menuB'),z=await r('#setB');clip={x:a.x-10,y:a.y-10,width:z.x+z.width-a.x+20,height:a.height+20}}
       else if(sh.clip==='settings'){await p.click('#setB');await p.waitForTimeout(300);const q=await r('#setDlg');clip={x:q.x,y:q.y,width:q.width,height:Math.min(q.height,430)}}
       else{const q=await r(sh.clip);clip={x:q.x-8,y:q.y-8,width:q.width+16,height:q.height+16}}
       for(const k of['x','y','width','height'])clip[k]=Math.round(clip[k]);

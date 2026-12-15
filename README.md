@@ -4,7 +4,9 @@ A four-colour connect-five tile game for the browser: you against up to three AI
 
 - Each player has 15 tiles (pink, green, orange, blue).
 - Lay one tile per turn, touching the side of a tile already down (not diagonal-only).
-- First to five in a row wins (diagonals optional in Settings).
+- First to five in a row wins the round (diagonals optional in Settings) and scores 10 points.
+- First to 30 points wins the match (10, 20, 30 or 50 in Settings). A draw scores nothing; the start passes to the next player each round.
+- The game opens on a main menu: Continue, New match, How to play, Settings.
 - If all tiles are down with no winner, players move one of their own tiles per turn (board must stay connected); 20 rounds, then a draw.
 
 Open `index.html` in any browser. No build step, no dependencies.

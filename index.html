@@ -143,9 +143,43 @@ body[data-m=dark] .shot .li,body:not([data-m=dark]) .shot .dk{display:none}
 .shot figcaption{display:none}
 #endDlg .db{text-align:center;padding:28px 22px 22px}
 #endDlg .t{width:84px;height:84px;margin:0 auto 14px;--hole:var(--card)}
+#endDlg .stand .t{width:26px;height:26px;margin:0}
 #endDlg h2{font-size:34px;margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
 #endDlg p{margin:0 0 6px;color:var(--mute)}
 #endDlg .acts{justify-content:center}
+#menu{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:auto;padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+#menu[hidden]{display:none}
+body.inmenu header,body.inmenu #turn,body.inmenu main{visibility:hidden}
+.mn{width:min(440px,100%);display:flex;flex-direction:column;gap:12px;text-align:center;animation:pop .45s cubic-bezier(.22,1,.36,1)}
+.mlogo{display:grid;grid-template-columns:repeat(2,clamp(64px,18vw,88px));gap:12px;justify-content:center;margin:0 auto 6px;--hole:var(--bg)}
+.mlogo .t{aspect-ratio:1;animation:fl 3.2s ease-in-out infinite}
+.mlogo .t:nth-child(2){animation-delay:.4s}.mlogo .t:nth-child(3){animation-delay:.8s}.mlogo .t:nth-child(4){animation-delay:1.2s}
+@keyframes fl{50%{transform:translateY(-7px)}}
+#menu h2{margin:4px 0 0;font-size:clamp(38px,9vw,52px);font-weight:800;line-height:1.05;letter-spacing:-.03em}
+.tag{margin:0 0 10px;color:var(--mute);font-size:17px}
+.mbtn{min-height:58px;border:0;border-radius:18px;font-weight:800;font-size:18px;background:var(--card);box-shadow:var(--sh);transition:transform .15s}
+.mbtn:hover{transform:translateY(-1px)}.mbtn:active{transform:scale(.98)}
+.mbtn.go{background:var(--ink);color:var(--card)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.cont{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border:0;border-radius:20px;background:var(--pc);color:#15161f;box-shadow:var(--sh);--hole:#fff;transition:transform .15s}
+.cont:hover{transform:translateY(-1px)}
+.cont .t{width:46px;height:46px;flex:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14),0 0 0 3px rgba(255,255,255,.7)}
+.cont b{display:block;font-size:22px;line-height:1.1}
+.cont small{display:block;font-size:14px;font-weight:600;opacity:.85}
+.cont .ar{margin-left:auto;font-size:28px;font-weight:800}
+.msub{color:var(--mute);font-size:14px;font-weight:600}
+.lnk{border:0;background:none;padding:4px;font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.rec{margin:4px 0 0;color:var(--mute);font-size:14px}
+.pl{position:relative;overflow:hidden}
+.pl .pb{position:absolute;left:0;bottom:0;height:4px;width:var(--w);background:var(--pc);transition:width .8s cubic-bezier(.22,1,.36,1)}
+.pl .hl{display:none}
+.stand{display:flex;flex-direction:column;gap:8px;margin:16px 0 4px;text-align:left}
+.stand div{display:grid;grid-template-columns:26px 74px minmax(0,1fr) 54px;align-items:center;gap:10px;font-weight:700}
+.stand .t{width:26px;height:26px}.stand .t::before{display:none}
+.stand .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.stand .bar i{display:block;height:100%;width:var(--w);background:var(--tc);border-radius:6px;transition:width .8s cubic-bezier(.22,1,.36,1)}
+.stand span:last-child{text-align:right}
+.stand .gain{color:var(--gr);font-size:13px}
 @media(max-width:860px){
 main{display:flex;flex-direction:column;gap:10px;padding-top:10px}
 aside{display:contents}
@@ -158,7 +192,8 @@ aside{display:contents}
 .pl.on{transform:translateY(-3px)}
 .pl .t{width:28px;height:28px}
 .pl .nm{font-size:14px}.pl .sub,.pl .now{display:none}
-.pl .ct{margin:0;text-align:center;font-size:13px;color:var(--mute)}
+.pl .ct{margin:0;text-align:center;font-size:15px}
+.pl .hl{display:block;font-size:12px;color:var(--mute);font-weight:600}
 .pl .ct small{display:inline;font-size:13px}
 #turn .order{display:none}
 }
@@ -174,11 +209,21 @@ header{gap:6px}.ib{width:42px;height:42px}
 <body>
 <header>
 <h1><span class="logo"><i class="t" style="--tc:var(--pk)"></i><i class="t" style="--tc:var(--gr)"></i><i class="t" style="--tc:var(--or)"></i><i class="t" style="--tc:var(--bl)"></i></span>BG27 Tile Go</h1>
+<button class="ib" id="menuB" type="button" aria-label="Main menu" title="Main menu"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
 <button class="ib" id="undoB" type="button" aria-label="Undo your last move" title="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-4"/></svg></button>
-<button class="ib" id="newB" type="button" aria-label="New game" title="New game"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
 <button class="ib" id="helpB" type="button" aria-label="Rules and help" title="Rules"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8"/><path d="M12 17.2h.01"/></svg></button>
 <button class="ib" id="setB" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
+<section id="menu" hidden><div class="mn">
+<div class="mlogo"><i class="t" style="--tc:var(--pk)"></i><i class="t" style="--tc:var(--gr)"></i><i class="t" style="--tc:var(--or)"></i><i class="t" style="--tc:var(--bl)"></i></div>
+<h2>BG27 Tile Go</h2>
+<p class="tag" id="mTag">Five in a row wins the round. First to 30 points wins the match.</p>
+<div id="mCont"></div>
+<button class="mbtn go" id="mNew" type="button">New match</button>
+<div class="msub" id="mSum"></div>
+<div class="mrow"><button class="mbtn" id="mHelp" type="button">How to play</button><button class="mbtn" id="mSet" type="button">Settings</button></div>
+<p class="rec" id="mRec"></p>
+</div></section>
 <div id="turn" role="status" aria-live="polite"></div>
 <main>
 <div id="stage"><div id="board"></div></div>
@@ -202,14 +247,15 @@ header{gap:6px}.ib{width:42px;height:42px}
 <label><input type="radio" name="warn" value="1"><span>On</span></label>
 <label><input type="radio" name="warn" value="0"><span>Off</span></label>
 </div></div>
-<div class="grp"><b>Next game</b><small>These apply when you start a new game.</small>
+<div class="grp"><b>Next match</b><small>These apply when you start a new match. Each round won scores 10 points.</small>
 <div class="cols" id="colPick"></div>
 <label class="row">Players<select id="oN"><option value="4">4 · you + 3 AI</option><option value="3">3 · you + 2 AI</option><option value="2">2 · you + 1 AI</option></select></label>
 <label class="row">AI strength<select id="oL"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
-<label class="row">Who starts<select id="oF"><option value="me">You</option><option value="rand">Random</option></select></label>
+<label class="row">Match length<select id="oT"><option value="10">First to 10 · one round</option><option value="20">First to 20</option><option value="30">First to 30</option><option value="50">First to 50</option></select></label>
+<label class="row">Who starts round 1<select id="oF"><option value="me">You</option><option value="rand">Random</option></select></label>
 <label class="row">Diagonal five wins<select id="oD"><option value="1">Yes</option><option value="0">No · rows and columns only</option></select></label>
 <label class="row">All tiles down, no winner<select id="oM"><option value="1">Keep going: move tiles</option><option value="0">It's a draw</option></select></label>
-<div class="acts"><button class="btn go" value="new">Start new game</button></div>
+<div class="acts"><button class="btn go" value="new">Start new match</button></div>
 </div>
 </div>
 </form></dialog>
@@ -221,9 +267,9 @@ header{gap:6px}.ib{width:42px;height:42px}
 </form></dialog>
 
 <dialog id="newDlg"><form method="dialog">
-<div class="dh"><h2>New game?</h2></div>
-<div class="db"><p style="color:var(--mute);margin:12px 0 0">This ends the game in progress. Your colour, players and AI strength come from Settings.</p>
-<div class="acts"><button class="btn" value="x">Keep playing</button><button class="btn" value="set">Settings</button><button class="btn go" value="new">Start new game</button></div></div>
+<div class="dh"><h2>Start a new match?</h2></div>
+<div class="db"><p style="color:var(--mute);margin:12px 0 0">This ends the match in progress and its scores.</p>
+<div class="acts"><button class="btn" value="x">Cancel</button><button class="btn go" value="new">Start new match</button></div></div>
 </form></dialog>
 
 <dialog id="endDlg"><form method="dialog"><div class="db" id="endB"></div></form></dialog>
@@ -236,9 +282,9 @@ const HAND=15,ROUNDS=20,A=[0,1,10,70,700,1e7],D=[0,.5,6,55,600];
 const PACE={relaxed:3000,normal:2000,quick:1000};
 const $=s=>document.querySelector(s);
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const cfg=Object.assign({me:0,n:4,level:'medium',first:'me',diag:true,moveOn:true,pace:'normal',mode:'auto',warn:true,help:false,wins:[0,0,0,0]},ls.get('bg27cfg')||{});
+const cfg=Object.assign({me:0,n:4,level:'medium',first:'me',diag:true,moveOn:true,pace:'normal',mode:'auto',warn:true,help:false,target:30,mw:[0,0,0,0]},ls.get('bg27cfg')||{});
 if(!PACE[cfg.pace])cfg.pace='normal';
-let S=null,hist=[],timer=0,lastDrawn=null,size=0;
+let S=null,hist=[],timer=0,lastDrawn=null,size=0,inMenu=false;
 const NODES=new Map();
 const K=(x,y)=>x+','+y,P=k=>k.split(',').map(Number);
 const at=(x,y)=>S.tiles[K(x,y)];
@@ -262,15 +308,29 @@ themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['dat
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
 applyTheme();
 
-/* ---------- game setup ---------- */
-function newGame(){
+/* ---------- match and rounds ---------- */
+// A match is a series of rounds; each round won scores 10 points and the first to the target wins the match.
+function newMatch(){
   const order=[cfg.me];
   for(let i=1;order.length<cfg.n;i++)order.push((cfg.me+i)%4);
-  S={pl:order.map((c,i)=>({c,ai:i>0,hand:HAND})),tiles:{},turn:cfg.first==='rand'?Math.floor(Math.random()*order.length):0,
-    phase:'place',sel:null,last:null,from:null,win:null,res:null,mr:0,note:'',aim:null,log:[],diag:cfg.diag,moveOn:cfg.moveOn,level:cfg.level};
+  S={pl:order.map((c,i)=>({c,ai:i>0,hand:HAND})),diag:cfg.diag,moveOn:cfg.moveOn,level:cfg.level,
+    match:{target:cfg.target,pts:order.map(()=>0),round:1,start:cfg.first==='rand'?Math.floor(Math.random()*order.length):0,over:false}};
+  startRound();
+}
+function startRound(){
+  const m=S.match;
+  S.pl.forEach(q=>q.hand=HAND);
+  Object.assign(S,{tiles:{},turn:m.start,phase:'place',sel:null,last:null,from:null,win:null,res:null,mr:0,note:'',aim:null,
+    log:[{c:-1,t:`Round ${m.round}: ${S.pl[m.start].ai?cn(m.start)+' starts':'you start'}.`}]});
   hist=[];clearTimeout(timer);
   for(const el of NODES.values())el.remove();NODES.clear();
+  $('#endDlg').open&&$('#endDlg').close();
   save();render();schedule();
+}
+function nextRound(){S.match.round++;S.match.start=(S.match.start+1)%np();startRound()}
+const leader=()=>{const m=S.match;let b=0;m.pts.forEach((v,i)=>{if(v>m.pts[b])b=i});return b};
+function fixState(){
+  if(!S.match)S.match={target:cfg.target,pts:S.pl.map(()=>0),round:1,start:0,over:false};
 }
 
 /* ---------- rules ---------- */
@@ -389,35 +449,35 @@ function place(x,y){const p=S.turn;S.tiles[K(x,y)]=p;S.pl[p].hand--;S.last=K(x,y
 function moveTo(from,x,y){const p=S.turn;delete S.tiles[from];S.tiles[K(x,y)]=p;S.last=K(x,y);S.from=from;S.sel=null;S.note='';after(x,y,p,true)}
 function after(x,y,p,moved){
   const w=lineFrom(x,y,p);
-  if(w){S.win=w;S.phase='over';S.res=p;cfg.wins[S.pl[p].c]++;saveCfg()}
+  if(w){S.win=w;S.phase='over';S.res=p;const m=S.match;m.pts[p]+=10;if(m.pts[p]>=m.target){m.over=true;cfg.mw[S.pl[p].c]++;saveCfg()}}
   const d=describe(x,y,p,moved);
   S.log.unshift({c:S.pl[p].c,t:d.t,h:!!d.hot});S.log=S.log.slice(0,40);
   if(!w)next();
   save();render();schedule();
-  if(w)setTimeout(showEnd,1400);
+  if(w)setTimeout(()=>{if(!inMenu)showEnd()},1400);
 }
 function next(){
   S.turn=(S.turn+1)%np();
   if(S.phase==='place'&&S.pl.every(q=>!q.hand)){
     if(S.moveOn){S.phase='move';S.mr=0;S.log.unshift({c:-1,t:'All tiles are down. Now each turn moves one tile.'})}
-    else{S.phase='over';S.res=-1;setTimeout(showEnd,600)}
-  }else if(S.phase==='move'&&++S.mr>=ROUNDS*np()){S.phase='over';S.res=-1;setTimeout(showEnd,600)}
+    else{S.phase='over';S.res=-1;setTimeout(()=>{if(!inMenu)showEnd()},600)}
+  }else if(S.phase==='move'&&++S.mr>=ROUNDS*np()){S.phase='over';S.res=-1;setTimeout(()=>{if(!inMenu)showEnd()},600)}
 }
 function schedule(){
   clearTimeout(timer);
   if(S.phase==='move'){
     let g=0;
     while(S.phase==='move'&&!movable(S.turn).length&&g<np()){S.log.unshift({c:S.pl[S.turn].c,t:`${who(S.turn)} had no legal move and passed`});next();g++}
-    if(g>=np()&&S.phase==='move'){S.phase='over';S.res=-1;setTimeout(showEnd,600)}
+    if(g>=np()&&S.phase==='move'){S.phase='over';S.res=-1;setTimeout(()=>{if(!inMenu)showEnd()},600)}
     if(g){save();render()}
   }
-  if(S.phase!=='over'&&S.pl[S.turn].ai)timer=setTimeout(aiGo,PACE[cfg.pace]*.5);
+  if(!inMenu&&S.phase!=='over'&&S.pl[S.turn].ai)timer=setTimeout(aiGo,PACE[cfg.pace]*.5);
 }
 const push=()=>{hist.push(JSON.stringify(Object.assign({},S,{sel:null,aim:null})));if(hist.length>40)hist.shift()};
 function undo(){
   if(!hist.length)return;
   clearTimeout(timer);
-  if(S.phase==='over'&&S.res>=0){const c=S.pl[S.res].c;cfg.wins[c]=Math.max(0,cfg.wins[c]-1);saveCfg()}
+  if(S.phase==='over'&&S.res>=0&&S.match.over){const c=S.pl[S.res].c;cfg.mw[c]=Math.max(0,cfg.mw[c]-1);saveCfg()}
   S=JSON.parse(hist.pop());lastDrawn=S.last;
   for(const el of NODES.values())el.remove();NODES.clear();
   save();render();schedule();
@@ -430,9 +490,13 @@ function render(){
   const shown=over?(S.res>=0?S.res:S.turn):S.turn;
   const pc=over&&S.res<0?'#c9ccd8':COL[S.pl[shown].c].c;
   $('#players').innerHTML=S.pl.map((q,i)=>{const c=COL[q.c],on=i===S.turn&&!over;
-    return`<div class="pl${on?' on':''}" data-i="${i}" style="--pc:${c.c}">${tile(q.c)}<div><span class="nm">${q.ai?c.n:'You'}${on?'<span class="now">Now</span>':''}</span><span class="sub">${q.ai?'AI':c.n}${cfg.wins[q.c]?' · '+cfg.wins[q.c]+' win'+(cfg.wins[q.c]>1?'s':''):''}</span></div><div class="ct">${q.hand}<small> left</small></div></div>`}).join('');
+    return`<div class="pl${on?' on':''}" data-i="${i}" style="--pc:${c.c}">${tile(q.c)}<div><span class="nm">${q.ai?c.n:'You'}${on?'<span class="now">Now</span>':''}</span><span class="sub">${q.ai?'AI':c.n} · ${q.hand} tiles left</span></div><div class="ct">${S.match.pts[i]}<small> pts</small><span class="hl">${q.hand} left</span></div><i class="pb" style="--w:${Math.min(100,S.match.pts[i]/S.match.target*100)}%"></i></div>`}).join('');
   let title,sub;
-  if(over){title=S.res<0?'It’s a draw':S.res===0?'You win!':cn(S.res)+' wins';sub=S.res<0?'No one made five in a row.':'Five in a row.'}
+  const m=S.match;
+  if(over){
+    if(m.over){title=S.res===0?'You win the match!':cn(S.res)+' wins the match';sub=`First to ${m.target} points`}
+    else{title=S.res<0?`Round ${m.round} is a draw`:S.res===0?`You win round ${m.round}`:`${cn(S.res)} wins round ${m.round}`;sub=S.res<0?'No points this round':`+10 points · ${m.pts[S.res]} of ${m.target}`}
+  }
   else if(!human){title=`${cn(S.turn)} is playing ${ICON_DOTS}`;sub=S.aim?(S.aim.from?'Moving the raised tile to the ring':'Laying a tile on the ring'):'Choosing a spot…'}
   else{
     title='Your turn';
@@ -441,10 +505,11 @@ function render(){
     const th=cfg.warn?threats():new Map();
     if(th.size){const q=[...th.values()][0];sub=`<strong>Block ${cn(q)}!</strong> It can make five on the red square`}
   }
-  if(S.phase==='move'&&!over)sub+=` · move round ${Math.floor(S.mr/np())+1} of ${ROUNDS}`;
+  if(S.phase==='move'&&!over)sub+=` · move ${Math.floor(S.mr/np())+1} of ${ROUNDS}`;
+  if(!over)sub+=` · round ${m.round}, first to ${m.target}`;
   const order=over?'':'<span class="order">Next'+[1,2,3].slice(0,np()-1).map(j=>{const i=(S.turn+j)%np();return`<span class="t" style="--tc:${COL[S.pl[i].c].c};--pc:${pc}"></span>`}).join('')+'</span>';
   const t=$('#turn');t.style.setProperty('--pc',pc);
-  t.innerHTML=(over&&S.res<0?'<span class="t" style="--tc:#a8adbf"></span>':tile(S.pl[shown].c))+`<div class="tx"><b>${title}</b><small>${sub}</small></div>`+order+(over?'<button id="again" type="button">Play again</button>':'');
+  t.innerHTML=(over&&S.res<0?'<span class="t" style="--tc:#a8adbf"></span>':tile(S.pl[shown].c))+`<div class="tx"><b>${title}</b><small>${sub}</small></div>`+order+(over?`<button id="again" type="button">${m.over?'New match':'Next round'}</button>`:'');
   $('#logL').innerHTML=S.log.length?S.log.map(l=>`<li${l.h?' class="hot"':''}>${l.c>=0?tile(l.c):''}<span>${l.t}</span></li>`).join(''):'<li class="em">Moves appear here as each player takes a turn.</li>';
   $('#undoB').disabled=!hist.length;
   drawBoard();
@@ -509,28 +574,54 @@ function drawBoard(){
     st.scrollTo({left:bx+px-st.clientWidth/2+s/2,top:by+py-st.clientHeight/2+s/2,behavior:'smooth'});
   }
 }
+function standHTML(gain){
+  const m=S.match,ord=S.pl.map((q,i)=>i).sort((a,b)=>m.pts[b]-m.pts[a]);
+  return'<div class="stand">'+ord.map(i=>`<div style="--tc:${COL[S.pl[i].c].c}">${tile(S.pl[i].c)}<span>${who(i)}</span><span class="bar"><i style="--w:${Math.min(100,m.pts[i]/m.target*100)}%"></i></span><span>${m.pts[i]}${gain===i?' <span class="gain">+10</span>':''}</span></div>`).join('')+'</div>';
+}
 function showEnd(){
   if(S.phase!=='over')return;
-  const r=S.res,c=r>=0?S.pl[r].c:-1;
-  $('#endB').innerHTML=(c>=0?tile(c):'<div class="t" style="--tc:#a8adbf"></div>')+
-    `<h2>${r<0?'It’s a draw':r===0?'You win!':cn(r)+' wins'}</h2><p>${r<0?'No one made five in a row.':r===0?'Five in a row. Nicely done.':`${cn(r)} made five in a row. Look for the glowing tiles.`}</p>`+
-    `<p>Wins so far: ${S.pl.map(q=>COL[q.c].n+' '+cfg.wins[q.c]).join(' · ')}</p>`+
-    '<div class="acts"><button class="btn" value="x">See the board</button><button class="btn go" value="new">Play again</button></div>';
+  const r=S.res,c=r>=0?S.pl[r].c:-1,m=S.match;
+  let h=(c>=0?tile(c):'<div class="t" style="--tc:#a8adbf"></div>');
+  if(m.over)h+=`<h2>${r===0?'You win the match!':cn(r)+' wins the match'}</h2><p>First to ${m.target} points, after ${m.round} round${m.round>1?'s':''}.</p>`+standHTML(r)+
+    '<div class="acts"><button class="btn" value="menu">Main menu</button><button class="btn go" value="new">New match</button></div>';
+  else h+=`<h2>${r<0?`Round ${m.round}: a draw`:r===0?`You win round ${m.round}`:`${cn(r)} wins round ${m.round}`}</h2><p>${r<0?'No one made five in a row, so no points.':`Five in a row: +10 points. First to ${m.target} wins the match.`}</p>`+standHTML(r)+
+    '<div class="acts"><button class="btn" value="x">See the board</button><button class="btn go" value="next">Next round</button></div>';
+  $('#endB').innerHTML=h;
   if(!$('#endDlg').open)$('#endDlg').showModal();
 }
 
+/* ---------- main menu ---------- */
+function showMenu(){
+  inMenu=true;clearTimeout(timer);
+  if(S&&S.aim){S.aim=null;render()}
+  [...document.querySelectorAll('dialog[open]')].forEach(d=>d.close());
+  const m=S&&S.match,live=m&&!m.over&&(m.round>1||Object.keys(S.tiles).length>0);
+  const lead=live?leader():0;
+  $('#mCont').innerHTML=live?`<button class="cont" id="mGo" type="button" style="--pc:${COL[S.pl[S.turn].c].c}">${tile(S.pl[S.turn].c)}<span><b>Continue</b><small>Round ${m.round} · ${S.pl.map((q,i)=>who(i)+' '+m.pts[i]).join(' · ')}</small></span><span class="ar">›</span></button>`:'';
+  $('#mNew').className='mbtn'+(live?'':' go');
+  $('#mTag').textContent=`Five in a row wins the round. First to ${cfg.target} points wins the match.`;
+  $('#mSum').innerHTML=`${COL[cfg.me].n} · ${cfg.n} players · ${cfg.level[0].toUpperCase()+cfg.level.slice(1)} AI · first to ${cfg.target} <button class="lnk" id="mChange" type="button">Change</button>`;
+  const tot=cfg.mw.reduce((a,b)=>a+b,0);
+  $('#mRec').textContent=tot?'Matches won: '+COL.map((c,i)=>c.n+' '+cfg.mw[i]).join(' · '):'';
+  $('#menu').hidden=false;document.body.classList.add('inmenu');
+  ($('#mGo')||$('#mNew')).focus();
+}
+function hideMenu(){inMenu=false;$('#menu').hidden=true;document.body.classList.remove('inmenu');render();schedule();if(S.phase==='over')showEnd()}
+function askNew(){const m=S&&S.match;if(m&&!m.over&&(m.round>1||Object.keys(S.tiles).length))$('#newDlg').showModal();else{inMenu=false;$('#menu').hidden=true;document.body.classList.remove('inmenu');newMatch()}}
+
 /* ---------- help guide ---------- */
-const SHOT_SIZE={"players":[306,304],"place":[462,462],"block":[544,392],"threat":[390,574],"aim":[390,760],"win":[544,392],"move":[460,460],"buttons":[220,64],"settings":[560,430]};
+const SHOT_SIZE={"players":[306,304],"place":[462,462],"block":[544,392],"threat":[390,581],"aim":[390,760],"win":[544,392],"move":[460,460],"buttons":[220,64],"settings":[560,430]};
 function drawHelp(){
   const steps=[
-    ['Everyone gets 15 tiles','Four colours: pink, green, orange and blue. You play one colour and the computer plays the others. Each player card shows the tiles left; the highlighted card is whose turn it is.','players','The four player cards at the start of a game'],
+    ['Everyone gets 15 tiles','Four colours: pink, green, orange and blue. You play one colour and the computer plays the others. Each player card shows your points and tiles left; the highlighted card is whose turn it is.','players','The four player cards at the start of a game'],
     ['Lay a tile touching a side','On your turn tap a dashed square to lay a tile there. Dashed squares are every legal spot: they touch the <b>side</b> of a tile already down. Touching only a corner doesn’t count. The first tile of the game goes anywhere.','place','A board with dashed squares showing where you can play'],
     ['Block and sneak','While you build a line, the others block it and slip in their own. Here Blue has just blocked the left end of Pink’s three (the white outline marks the last tile laid). Pink can still grow it to the right.','block','Blue blocking one end of three pink tiles'],
     ['Red square: block now','When a rival can make five on their next turn, that square turns red and the bar tells you who to block. You can turn this off in Settings.','threat','The turn bar saying Block Green, with a red square at the end of four green tiles',1],
     ['Watch each AI move','The coloured bar shows whose turn it is and who plays next. Before an AI lays a tile, a pulsing ring shows where it’s going, then the tile glides in from that player’s card. The line under the board (the Moves list on a big screen) says what each player just did.','aim','Green is playing: a pulsing green ring shows where its tile will go',1],
     ['Five in a row wins','Five of your colour in one straight line wins: across, down'+(cfg.diag?' or diagonally':'')+'. The winning tiles bounce and glow.','win','Five pink tiles in a row glowing'],
     ['All tiles down? Move one','If all tiles are down and no one has five, each turn you move one of your own tiles. Your movable tiles lift up: tap one, then tap a dashed square. You can’t lift a tile if that would split the board in two. After 20 rounds it’s a draw.','move','A pink tile lifted with dashed squares showing where it can move'],
-    ['The buttons','Undo your last move · start a new game · this guide · settings.','buttons','The four buttons at the top right'],
+    ['Rounds and points','Each round won scores 10 points. A draw scores nothing. The first player to reach 30 points (set the target in Settings) wins the match. The start of each round passes to the next player.','players','The player cards with points'],
+    ['The buttons','Main menu (continue or start a new match there) · undo your last move · this guide · settings.','buttons','The four buttons at the top right'],
     ['Settings','Switch between light and dark mode (or follow your device) and choose the AI speed. Options for the next game, such as your colour and AI strength, are further down.','settings','The settings panel']
   ];
   const img=(f,m,alt,ph)=>{const[w,h]=SHOT_SIZE[f];return`<img class="${m==='light'?'li':'dk'}${ph?' ph':''}" src="help/${f}-${m}.webp" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">`};
@@ -553,29 +644,36 @@ function act(el){
 }
 $('#board').addEventListener('click',e=>act(e.target.closest('.hm,.bt')));
 $('#board').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('bt')){e.preventDefault();act(e.target)}});
-$('#turn').addEventListener('click',e=>{if(e.target.id==='again')newGame()});
+$('#turn').addEventListener('click',e=>{if(e.target.id==='again')S.match.over?newMatch():nextRound()});
 $('#undoB').addEventListener('click',undo);
 $('#helpB').addEventListener('click',()=>{drawHelp();$('#helpDlg').showModal()});
-$('#newB').addEventListener('click',()=>{if(S.phase==='over'||!Object.keys(S.tiles).length)newGame();else $('#newDlg').showModal()});
+$('#menuB').addEventListener('click',showMenu);
+$('#menu').addEventListener('click',e=>{
+  const id=e.target.closest('button')?.id;
+  if(id==='mGo')hideMenu();
+  else if(id==='mNew')askNew();
+  else if(id==='mHelp'){drawHelp();$('#helpDlg').showModal()}
+  else if(id==='mSet'||id==='mChange'){fillSettings();$('#setDlg').showModal()}
+});
 $('#colPick').innerHTML=COL.map((c,i)=>`<label><input type="radio" name="mc" value="${i}"><span>${tile(i)}</span>${c.n}</label>`).join('');
 function fillSettings(){
   const f=$('#setDlg form');
   f.mode.value=cfg.mode;f.pace.value=cfg.pace;f.warn.value=cfg.warn?'1':'0';f.mc.value=String(cfg.me);
-  $('#oN').value=cfg.n;$('#oL').value=cfg.level;$('#oF').value=cfg.first;$('#oD').value=cfg.diag?'1':'0';$('#oM').value=cfg.moveOn?'1':'0';
+  $('#oN').value=cfg.n;$('#oT').value=cfg.target;$('#oL').value=cfg.level;$('#oF').value=cfg.first;$('#oD').value=cfg.diag?'1':'0';$('#oM').value=cfg.moveOn?'1':'0';
 }
 function readNext(){
   const f=$('#setDlg form');
-  cfg.me=+f.mc.value;cfg.n=+$('#oN').value;cfg.level=$('#oL').value;cfg.first=$('#oF').value;cfg.diag=$('#oD').value==='1';cfg.moveOn=$('#oM').value==='1';
+  cfg.me=+f.mc.value;cfg.n=+$('#oN').value;cfg.target=+$('#oT').value;cfg.level=$('#oL').value;cfg.first=$('#oF').value;cfg.diag=$('#oD').value==='1';cfg.moveOn=$('#oM').value==='1';
 }
 $('#setB').addEventListener('click',()=>{fillSettings();$('#setDlg').showModal()});
 $('#setDlg form').addEventListener('change',e=>{
   const f=$('#setDlg form');
   cfg.mode=f.mode.value;cfg.pace=f.pace.value;cfg.warn=f.warn.value==='1';readNext();
-  applyTheme();saveCfg();if(e.target.name==='warn')render();
+  applyTheme();saveCfg();if(e.target.name==='warn')render();if(inMenu)showMenu();
 });
-$('#setDlg').addEventListener('close',()=>{if($('#setDlg').returnValue==='new'){readNext();saveCfg();newGame()}});
-$('#newDlg').addEventListener('close',()=>{const v=$('#newDlg').returnValue;if(v==='new')newGame();else if(v==='set'){fillSettings();$('#setDlg').showModal()}});
-$('#endDlg').addEventListener('close',()=>{if($('#endDlg').returnValue==='new')newGame()});
+$('#setDlg').addEventListener('close',()=>{const v=$('#setDlg').returnValue;$('#setDlg').returnValue='';if(v==='new'){readNext();saveCfg();askNew()}});
+$('#newDlg').addEventListener('close',()=>{const v=$('#newDlg').returnValue;$('#newDlg').returnValue='';if(v==='new'){inMenu=false;$('#menu').hidden=true;document.body.classList.remove('inmenu');newMatch()}});
+$('#endDlg').addEventListener('close',()=>{const v=$('#endDlg').returnValue;$('#endDlg').returnValue='';if(v==='new')newMatch();else if(v==='next')nextRound();else if(v==='menu')showMenu()});
 const ro=new ResizeObserver(()=>S&&drawBoard());
 ro.observe($('#stage'));
 
@@ -583,8 +681,10 @@ try{if(location.protocol==='https:'&&'serviceWorker'in navigator)navigator.servi
 window.claude?.hot?.snapshot?.(()=>({S,hist}));
 const start=d=>{
   const g=d&&d.S?d:ls.get('bg27game');
-  if(g&&g.S&&g.S.pl){S=g.S;hist=g.hist||[];S.aim=null;S.sel=null;S.log=S.log||[];lastDrawn=S.last;render();schedule()}else newGame();
-  if(!cfg.help){cfg.help=true;saveCfg();drawHelp();$('#helpDlg').showModal()}
+  const play=/[?&]play\b/.test(location.search);
+  inMenu=!play;
+  if(g&&g.S&&g.S.pl&&g.S.tiles){S=g.S;hist=g.hist||[];S.aim=null;S.sel=null;S.log=S.log||[];fixState();lastDrawn=S.last;render();schedule()}else newMatch();
+  if(!play)showMenu();
 };
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
