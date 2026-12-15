@@ -18,3 +18,11 @@ Rules and an illustrated guide are under the ? icon.
 The How to play guide uses real screenshots of the game (`help/*-light.webp` and `help/*-dark.webp`, swapped with the theme).
 After changing the design, regenerate them with `node tools/help-shots.cjs` (Playwright + Chromium), which sets up each
 position, captures it in both themes and updates `help/sizes.json`; copy the new sizes into `SHOT_SIZE` in `index.html`.
+
+## Add to your Home Screen
+
+Open https://brijeshgor-cpu.github.io/bg27-tile-go/ and:
+- **iPhone / iPad (Safari):** Share → Add to Home Screen.
+- **Android (Chrome):** menu ⋮ → Add to Home screen (or Install app).
+
+It opens full-screen like an app and works offline after the first visit. Icons are built by `node tools/make-icons.cjs`.

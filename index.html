@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BG27 Tile Go</title>
 <meta name="claude:search" content="BG27 Tile Go is a four-colour connect-five tile strategy game played against computer opponents. Players take turns laying pink, green, orange and blue square tiles next to tiles already down, blocking each other and racing to get five in a row. A clean, colourful board with smooth tile animations, a turn banner, move log, illustrated rules guide and light and dark modes. Similar to gomoku and other connect-five tile games.">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0f17" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BG27 Tile Go">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -569,6 +579,7 @@ $('#endDlg').addEventListener('close',()=>{if($('#endDlg').returnValue==='new')n
 const ro=new ResizeObserver(()=>S&&drawBoard());
 ro.observe($('#stage'));
 
+try{if(location.protocol==='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 window.claude?.hot?.snapshot?.(()=>({S,hist}));
 const start=d=>{
   const g=d&&d.S?d:ls.get('bg27game');
