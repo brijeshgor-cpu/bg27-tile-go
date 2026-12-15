@@ -121,26 +121,16 @@ select{font:600 16px Outfit,system-ui,sans-serif;min-height:44px;border-radius:1
 .acts{display:flex;gap:10px;justify-content:flex-end;padding-top:16px;flex-wrap:wrap}
 .btn{border:0;border-radius:14px;min-height:46px;padding:0 20px;font-weight:800;background:var(--bg)}
 .btn.go{background:var(--ink);color:var(--card)}
-.hs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
-.hs:last-child{border:0}
+.hs{padding:18px 0;border-bottom:1px solid var(--line)}
+.hs:last-of-type{border:0}
 .hs h4{margin:0 0 4px;font-size:19px;font-weight:800;display:flex;gap:10px;align-items:center}
-.hs h4 em{font-style:normal;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:var(--bg)}
+.hs h4 em{font-style:normal;width:28px;height:28px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:15px;background:var(--bg)}
 .hs p{margin:0;color:var(--mute);font-size:15px}
-.shot{border-radius:16px;padding:12px;background-color:var(--bg);background-image:radial-gradient(var(--line) 1.2px,transparent 1.4px);background-size:20px 20px;--hole:var(--bg);justify-self:end}
-.mb{display:grid;gap:3px}
-.mb i{width:30px;height:30px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:16px;border-radius:24%}
-.mb .t{box-shadow:inset 0 -3px 0 rgba(0,0,0,.13),inset 0 2px 0 rgba(255,255,255,.38)}
-.mb .t::before{border-width:1.5px}
-.mb .ok{border:2px dashed var(--gr);color:var(--gr)}
-.mb .no{color:#ff3b4a}
-.mb .w{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--tc)}
-.mb .gh{background:color-mix(in srgb,var(--tc) 40%,transparent);box-shadow:0 0 0 2px var(--tc)}
-.mb .up{transform:translateY(-4px);box-shadow:0 0 0 2px #fff,0 6px 10px rgba(0,0,0,.3)}
-.mini-turn{display:flex;align-items:center;gap:10px;border-radius:14px;padding:8px 12px;background:var(--gr);color:#15161f;font-weight:800;--hole:var(--gr)}
-.mini-turn .t{width:28px;height:28px}
-.icons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.icons div{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
-.icons .ib{flex:none;box-shadow:none;background:var(--bg);width:40px;height:40px}
+.shot{margin:12px 0 0;display:flex;justify-content:center;background:var(--bg);border-radius:18px;padding:12px}
+.shot img{display:block;max-width:100%;height:auto;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 22px rgba(20,22,40,.12)}
+.shot img.ph{max-height:440px;width:auto}
+body[data-m=dark] .shot .li,body:not([data-m=dark]) .shot .dk{display:none}
+.shot figcaption{display:none}
 #endDlg .db{text-align:center;padding:28px 22px 22px}
 #endDlg .t{width:84px;height:84px;margin:0 auto 14px;--hole:var(--card)}
 #endDlg h2{font-size:34px;margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
@@ -164,9 +154,7 @@ aside{display:contents}
 }
 @media(max-width:560px){
 header{gap:6px}.ib{width:42px;height:42px}
-.hs{grid-template-columns:minmax(0,1fr)}.shot{justify-self:start}
 .row{grid-template-columns:minmax(0,1fr)}
-.icons{grid-template-columns:minmax(0,1fr)}
 #turn{padding:8px 10px;gap:10px}#turn .t{width:38px;height:38px}
 }
 @media(max-width:380px){.logo{display:none}}
@@ -522,30 +510,21 @@ function showEnd(){
 }
 
 /* ---------- help guide ---------- */
-function mb(rows){
-  const m={p:0,g:1,o:2,b:3};
-  const cols=rows[0].length;
-  return`<div class="mb" style="grid-template-columns:repeat(${cols},30px)">`+rows.join('').split('').map(ch=>{
-    const l=ch.toLowerCase();
-    if(m[l]!==undefined)return`<i class="t${ch!==l?' w':''}" style="--tc:${COL[m[l]].c}"></i>`;
-    if(ch==='+')return'<i class="ok">✓</i>';
-    if(ch==='x')return'<i class="no">✕</i>';
-    if(ch==='*')return`<i class="gh" style="--tc:${COL[0].c}"></i>`;
-    if(ch==='^')return`<i class="t up" style="--tc:${COL[0].c}"></i>`;
-    return'<i></i>';
-  }).join('')+'</div>';
-}
+const SHOT_SIZE={"players":[306,304],"place":[462,462],"block":[544,392],"threat":[390,574],"aim":[390,760],"win":[544,392],"move":[460,460],"buttons":[220,64],"settings":[560,430]};
 function drawHelp(){
   const steps=[
-    ['Everyone gets 15 tiles','Four colours: pink, green, orange and blue. You play one colour, the computer plays the others. The counter on each player card shows tiles left.',mb(['pgob'])],
-    ['Lay a tile touching a side','On your turn lay one tile on a dashed square. It must touch the <b>side</b> of a tile already down. Touching only a corner doesn’t count. The first tile goes anywhere.',mb(['x+x','+p+','x+x'])],
-    ['Block and sneak','While you build your line, the others block it and slip in their own. Here Blue has blocked one end of Pink’s three, so Pink should grow it the other way (the ring).',mb(['bppp*','.g.o.'])],
-    ['Five in a row wins','Five of your colour in one straight line wins: across, down'+(cfg.diag?' or diagonally':'')+'. The winning tiles glow.',mb(cfg.diag?['O.....','.O....','..O...','...O..','....O.','bPPPPP']:['bPPPPP','.g.o..'])],
-    ['Watch the turn bar','The coloured bar at the top always shows whose turn it is and who plays next. When an AI plays, a pulsing ring shows where its tile is going, then the tile glides in from that player’s card. The Moves list says what each player did, such as “Green blocked your 3 in a row”. A red square means a rival can make five there next turn: block it.','<div class="mini-turn">'+tile(1)+'Green is playing</div>'],
-    ['All tiles down? Move one','If all tiles are down and no one has five, each turn moves one of your own tiles (they lift up) to a new dashed square. You can’t lift a tile if that would split the board in two. After 20 rounds it’s a draw.',mb(['.+.+','g^ob','.pp+'])],
-    ['The buttons','','<div class="icons">'+[['undoB','Undo your last move'],['newB','Start a new game'],['helpB','This guide'],['setB','Settings: light or dark, AI speed, players']].map(([id,t])=>`<div><span class="ib">${$('#'+id).innerHTML}</span>${t}</div>`).join('')+'</div>']
+    ['Everyone gets 15 tiles','Four colours: pink, green, orange and blue. You play one colour and the computer plays the others. Each player card shows the tiles left; the highlighted card is whose turn it is.','players','The four player cards at the start of a game'],
+    ['Lay a tile touching a side','On your turn tap a dashed square to lay a tile there. Dashed squares are every legal spot: they touch the <b>side</b> of a tile already down. Touching only a corner doesn’t count. The first tile of the game goes anywhere.','place','A board with dashed squares showing where you can play'],
+    ['Block and sneak','While you build a line, the others block it and slip in their own. Here Blue has just blocked the left end of Pink’s three (the white outline marks the last tile laid). Pink can still grow it to the right.','block','Blue blocking one end of three pink tiles'],
+    ['Red square: block now','When a rival can make five on their next turn, that square turns red and the bar tells you who to block. You can turn this off in Settings.','threat','The turn bar saying Block Green, with a red square at the end of four green tiles',1],
+    ['Watch each AI move','The coloured bar shows whose turn it is and who plays next. Before an AI lays a tile, a pulsing ring shows where it’s going, then the tile glides in from that player’s card. The line under the board (the Moves list on a big screen) says what each player just did.','aim','Green is playing: a pulsing green ring shows where its tile will go',1],
+    ['Five in a row wins','Five of your colour in one straight line wins: across, down'+(cfg.diag?' or diagonally':'')+'. The winning tiles bounce and glow.','win','Five pink tiles in a row glowing'],
+    ['All tiles down? Move one','If all tiles are down and no one has five, each turn you move one of your own tiles. Your movable tiles lift up: tap one, then tap a dashed square. You can’t lift a tile if that would split the board in two. After 20 rounds it’s a draw.','move','A pink tile lifted with dashed squares showing where it can move'],
+    ['The buttons','Undo your last move · start a new game · this guide · settings.','buttons','The four buttons at the top right'],
+    ['Settings','Switch between light and dark mode (or follow your device) and choose the AI speed. Options for the next game, such as your colour and AI strength, are further down.','settings','The settings panel']
   ];
-  $('#helpB2').innerHTML=steps.map((s,i)=>`<div class="hs"><div><h4><em>${i+1}</em>${s[0]}</h4>${s[1]?`<p>${s[1]}</p>`:''}</div>${s[0]==='The buttons'?'':`<div class="shot">${s[2]}</div>`}</div>${s[0]==='The buttons'?s[2]:''}`).join('');
+  const img=(f,m,alt,ph)=>{const[w,h]=SHOT_SIZE[f];return`<img class="${m==='light'?'li':'dk'}${ph?' ph':''}" src="help/${f}-${m}.webp" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async">`};
+  $('#helpB2').innerHTML=steps.map(([t,d,f,alt,ph],i)=>`<section class="hs"><h4><em>${i+1}</em>${t}</h4><p>${d}</p><figure class="shot">${img(f,'light',alt,ph)}${img(f,'dark',alt,ph)}</figure></section>`).join('');
 }
 
 /* ---------- input ---------- */
