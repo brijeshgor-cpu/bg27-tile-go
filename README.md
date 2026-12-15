@@ -27,4 +27,4 @@ Open https://brijeshgor-cpu.github.io/bg27-tile-go/ and:
 - **iPhone / iPad (Safari):** Share → Add to Home Screen.
 - **Android (Chrome):** menu ⋮ → Add to Home screen (or Install app).
 
-It opens full-screen like an app and works offline after the first visit. Icons are built by `node tools/make-icons.cjs`.
+It opens full-screen like an app. On the first visit (online) everything is saved to the device, including the help screenshots and font, so it then plays fully offline: the AI runs on the device. The menu shows "Saved on this device: plays offline" once that's done. Icons are built by `node tools/make-icons.cjs`.

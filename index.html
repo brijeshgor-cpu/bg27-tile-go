@@ -222,6 +222,7 @@ header{gap:6px}.ib{width:42px;height:42px}
 <button class="mbtn go" id="mNew" type="button">New match</button>
 <div class="msub" id="mSum"></div>
 <div class="mrow"><button class="mbtn" id="mHelp" type="button">How to play</button><button class="mbtn" id="mSet" type="button">Settings</button></div>
+<p class="rec" id="mOff" hidden>✓ Saved on this device: plays offline</p>
 <p class="rec" id="mRec"></p>
 </div></section>
 <div id="turn" role="status" aria-live="polite"></div>
@@ -603,6 +604,7 @@ function showMenu(){
   $('#mSum').innerHTML=`${COL[cfg.me].n} · ${cfg.n} players · ${cfg.level[0].toUpperCase()+cfg.level.slice(1)} AI · first to ${cfg.target} <button class="lnk" id="mChange" type="button">Change</button>`;
   const tot=cfg.mw.reduce((a,b)=>a+b,0);
   $('#mRec').textContent=tot?'Matches won: '+COL.map((c,i)=>c.n+' '+cfg.mw[i]).join(' · '):'';
+  offlineNote();
   $('#menu').hidden=false;document.body.classList.add('inmenu');
   ($('#mGo')||$('#mNew')).focus();
 }
@@ -677,7 +679,12 @@ $('#endDlg').addEventListener('close',()=>{const v=$('#endDlg').returnValue;$('#
 const ro=new ResizeObserver(()=>S&&drawBoard());
 ro.observe($('#stage'));
 
-try{if(location.protocol==='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+// Offline: the service worker saves the game on the first visit (https or localhost only; not inside the claude.ai viewer).
+function offlineNote(){const el=$('#mOff');if(el)el.hidden=!(navigator.serviceWorker&&navigator.serviceWorker.controller)}
+try{if((location.protocol==='https:'||location.hostname==='localhost')&&'serviceWorker'in navigator){
+  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(offlineNote).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',offlineNote);
+}}catch(e){}
 window.claude?.hot?.snapshot?.(()=>({S,hist}));
 const start=d=>{
   const g=d&&d.S?d:ls.get('bg27game');
