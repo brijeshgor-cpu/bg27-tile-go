@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BG27 Tile Go</title>
 <meta name="claude:search" content="BG27 Tile Go is a four-colour connect-five tile strategy game played against computer opponents. Players take turns laying pink, green, orange and blue square tiles next to tiles already down, blocking each other and racing to get five in a row. A clean, colourful board with smooth tile animations, a turn banner, move log, illustrated rules guide and light and dark modes. Similar to gomoku and other connect-five tile games.">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -39,10 +39,10 @@ h1{font-weight:800;font-size:clamp(22px,3vw,30px);line-height:1;letter-spacing:-
 .logo{display:grid;grid-template-columns:repeat(2,14px);gap:3px}
 .logo i{width:14px;height:14px;border-radius:4px}
 .ib{width:44px;height:44px;border-radius:14px;border:0;display:grid;place-items:center;background:var(--card);box-shadow:var(--sh);transition:transform .15s}
-.ib:hover{transform:translateY(-1px)}.ib:active{transform:scale(.95)}
+@media(hover:hover){.ib:hover{transform:translateY(-1px)}}.ib:active{transform:scale(.95)}
 .ib:disabled{opacity:.35;cursor:default;transform:none}
 .ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#turn{margin:0 16px;border-radius:20px;padding:10px 12px 10px 12px;display:flex;align-items:center;gap:14px;background:var(--pc,#ddd);color:#15161f;transition:background-color .5s ease;box-shadow:var(--sh);--hole:#fff}
+#turn{margin:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));border-radius:20px;padding:10px 12px 10px 12px;display:flex;align-items:center;gap:14px;background:var(--pc,#ddd);color:#15161f;transition:background-color .5s ease;box-shadow:var(--sh);--hole:#fff}
 #turn .t{width:46px;height:46px;flex:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14),inset 0 3px 0 rgba(255,255,255,.4),0 0 0 3px rgba(255,255,255,.7)}
 #turn .tx{flex:1}
 #turn b{display:block;font-size:clamp(20px,2.6vw,27px);font-weight:800;line-height:1.1;letter-spacing:-.01em}
@@ -55,7 +55,7 @@ h1{font-weight:800;font-size:clamp(22px,3vw,30px);line-height:1;letter-spacing:-
 .order .t{width:22px!important;height:22px!important;box-shadow:inset 0 -2px 0 rgba(0,0,0,.14),0 0 0 2px rgba(255,255,255,.7)!important;--hole:var(--pc)}
 .order .t::before{display:none}
 #again{border:0;border-radius:14px;min-height:44px;padding:0 18px;font-weight:800;background:#15161f;color:#fff}
-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;padding:12px 16px max(16px,env(safe-area-inset-bottom))}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;padding:12px max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 #stage{min-height:0;overflow:auto;display:flex;border-radius:24px;background-color:var(--card);box-shadow:var(--sh);--hole:var(--card);
 background-image:radial-gradient(var(--line) 1.3px,transparent 1.5px);background-size:24px 24px;transition:background-color .3s}
 #board{position:relative;margin:auto;flex:none;transition:width .45s cubic-bezier(.22,1,.36,1),height .45s cubic-bezier(.22,1,.36,1)}
@@ -90,13 +90,14 @@ transition:translate .55s cubic-bezier(.22,1,.36,1),scale .55s cubic-bezier(.22,
 @keyframes glow{to{transform:translateY(-4px) scale(1.06)}}
 .bt.w::before{border:3px solid #fff}
 .bt.mv{cursor:pointer;transform:translateY(-4px)}
-.bt.mv:hover{transform:translateY(-7px)}
+@media(hover:hover){.bt.mv:hover{transform:translateY(-7px)}}
 .bt.sel{transform:translateY(-10px) scale(1.07);z-index:3;box-shadow:0 0 0 3px #fff,0 16px 22px -6px rgba(0,0,0,.4)}
 .bt.lift{transform:translateY(-10px) scale(1.07);z-index:3}
 .hm{position:absolute;left:0;top:0;width:calc(var(--s)*.9);height:calc(var(--s)*.9);border-radius:24%;border:2px dashed color-mix(in srgb,var(--cur) 75%,transparent);
 background:color-mix(in srgb,var(--cur) 9%,transparent);padding:0;transition:background-color .15s,border-style .15s;animation:hi .3s ease}
-.hm:hover,.hm:focus-visible{background:color-mix(in srgb,var(--cur) 55%,transparent);border-style:solid}
+.hm:focus-visible,.hm:active{background:color-mix(in srgb,var(--cur) 55%,transparent);border-style:solid}
 @keyframes hi{from{opacity:0}}
+@media(hover:hover){.hm:hover{background:color-mix(in srgb,var(--cur) 55%,transparent);border-style:solid}}
 .hm.thr{border-color:#ff3b4a;border-style:solid;background:color-mix(in srgb,#ff3b4a 12%,transparent)}
 .aim{position:absolute;left:0;top:0;width:calc(var(--s)*.9);height:calc(var(--s)*.9);border-radius:24%;pointer-events:none;
 background:color-mix(in srgb,var(--tc) 40%,transparent);box-shadow:0 0 0 3px var(--tc);animation:aim .7s ease-in-out infinite alternate}
@@ -147,10 +148,10 @@ body[data-m=dark] .shot .li,body:not([data-m=dark]) .shot .dk{display:none}
 #endDlg h2{font-size:34px;margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
 #endDlg p{margin:0 0 6px;color:var(--mute)}
 #endDlg .acts{justify-content:center}
-#menu{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:auto;padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+#menu{position:fixed;inset:0;z-index:50;display:flex;overflow:auto;padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
 #menu[hidden]{display:none}
 body.inmenu header,body.inmenu #turn,body.inmenu main{visibility:hidden}
-.mn{width:min(440px,100%);display:flex;flex-direction:column;gap:12px;text-align:center;animation:pop .45s cubic-bezier(.22,1,.36,1)}
+.mn{margin:auto;width:min(440px,100%);display:flex;flex-direction:column;gap:12px;text-align:center;animation:pop .45s cubic-bezier(.22,1,.36,1)}
 .mlogo{display:grid;grid-template-columns:repeat(2,clamp(64px,18vw,88px));gap:12px;justify-content:center;margin:0 auto 6px;--hole:var(--bg)}
 .mlogo .t{aspect-ratio:1;animation:fl 3.2s ease-in-out infinite}
 .mlogo .t:nth-child(2){animation-delay:.4s}.mlogo .t:nth-child(3){animation-delay:.8s}.mlogo .t:nth-child(4){animation-delay:1.2s}
@@ -158,11 +159,12 @@ body.inmenu header,body.inmenu #turn,body.inmenu main{visibility:hidden}
 #menu h2{margin:4px 0 0;font-size:clamp(38px,9vw,52px);font-weight:800;line-height:1.05;letter-spacing:-.03em}
 .tag{margin:0 0 10px;color:var(--mute);font-size:17px}
 .mbtn{min-height:58px;border:0;border-radius:18px;font-weight:800;font-size:18px;background:var(--card);box-shadow:var(--sh);transition:transform .15s}
-.mbtn:hover{transform:translateY(-1px)}.mbtn:active{transform:scale(.98)}
+@media(hover:hover){.mbtn:hover{transform:translateY(-1px)}}.mbtn:active{transform:scale(.98)}
 .mbtn.go{background:var(--ink);color:var(--card)}
 .mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .cont{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border:0;border-radius:20px;background:var(--pc);color:#15161f;box-shadow:var(--sh);--hole:#fff;transition:transform .15s}
-.cont:hover{transform:translateY(-1px)}
+@media(hover:hover){.cont:hover{transform:translateY(-1px)}}
+.cont:active{transform:scale(.98)}
 .cont .t{width:46px;height:46px;flex:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14),0 0 0 3px rgba(255,255,255,.7)}
 .cont b{display:block;font-size:22px;line-height:1.1}
 .cont small{display:block;font-size:14px;font-weight:600;opacity:.85}
@@ -204,27 +206,90 @@ header{gap:6px}.ib{width:42px;height:42px}
 }
 @media(max-width:380px){.logo{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- touch devices, phones and tablets ---------- */
+html{-webkit-text-size-adjust:100%}
+body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+header,#turn,#players,#board,.mlogo,.cont,.mbtn,.ib{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,#board,.bt{touch-action:manipulation}
+.mL,.mR{display:flex;flex-direction:column;gap:12px}
+.rd{display:none;flex:none;text-align:center;font-weight:800;font-size:14px;line-height:1.1;background:rgba(255,255,255,.55);border-radius:12px;padding:6px 9px}
+.rd small{display:block;font-size:12px;font-weight:700;opacity:.75}
+@media(max-width:860px){
+.rd{display:block}.rsub{display:none}
+}
+/* tablets in portrait: room for more of the move list */
+@media(min-width:600px) and (max-width:860px) and (min-height:900px){
+#log li:nth-child(-n+3){display:flex}
+#log li{padding:5px 0}
+}
+/* phones in portrait: slimmer bars so the board gets the space */
+@media(max-width:600px){
+header{padding:8px max(14px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top))}
+h1{font-size:21px;gap:8px}.logo{grid-template-columns:repeat(2,11px);gap:2px}.logo .t{width:11px;height:11px}
+.ib{width:40px;height:40px;border-radius:12px}.ib svg{width:20px;height:20px}
+#turn{padding:7px 8px;gap:10px;border-radius:16px;margin-inline:max(12px,env(safe-area-inset-left))}
+#turn .t{width:34px;height:34px}#turn b{font-size:19px}#turn small{font-size:14px}
+main{gap:8px;padding:8px max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+#players{gap:6px}
+.pl{display:grid;grid-template-columns:20px minmax(0,1fr);gap:3px 6px;padding:7px 8px 9px;text-align:left;align-items:center;border-radius:12px}
+.pl .t{width:20px;height:20px;grid-row:auto}.pl .t::before{display:none}
+.pl .nm{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.pl .ct{grid-column:1/-1;text-align:left;font-size:15px;white-space:nowrap}
+.pl .ct small{font-size:12px}.pl .hl{display:inline;margin-left:6px;font-size:12px}
+#stage{border-radius:18px}
+#log{padding:7px 12px;border-radius:14px}#log li{font-size:14px}
+}
+@media(max-width:400px){.pl .hl{display:none}h1{font-size:19px}#players{gap:5px}.pl{grid-template-columns:16px minmax(0,1fr);gap:3px 5px;padding:7px 6px 9px}.pl .t{width:16px;height:16px}.pl .nm{text-overflow:clip}}
+@media(max-width:360px){h1 .ttl{display:none}.pl{grid-template-columns:minmax(0,1fr);box-shadow:inset 0 4px 0 var(--pc),var(--sh)}.pl .t{display:none}}
+/* short screens (phones in landscape): board on the left, everything else in a column on the right */
+@media(orientation:landscape) and (max-height:560px){
+body{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,36vw,330px);grid-template-rows:auto auto auto minmax(0,1fr);gap:8px 12px;
+padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+main,aside{display:contents}
+header{grid-column:2;grid-row:1;padding:0;gap:6px}
+h1 .ttl{display:none}
+.ib{width:40px;height:40px;border-radius:12px}.ib svg{width:20px;height:20px}
+#turn{grid-column:2;grid-row:2;margin:0;padding:7px 8px;gap:10px;border-radius:16px}
+#turn .t{width:32px;height:32px}#turn b{font-size:18px}#turn small{font-size:13px}
+#stage{grid-column:1;grid-row:1/-1;border-radius:18px}
+#players{grid-column:2;grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pl{display:grid;grid-template-columns:20px minmax(0,1fr);gap:2px 8px;padding:7px 10px 9px;text-align:left;align-items:center;border-radius:12px}
+.pl.on{transform:none}
+.pl .t{width:20px;height:20px}.pl .t::before{display:none}
+.pl .nm{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.pl .ct{grid-column:1/-1;font-size:15px;text-align:left;white-space:nowrap}.pl .ct small{font-size:12px}.pl .hl{display:inline;margin-left:6px;font-size:12px}
+#log{grid-column:2;grid-row:4;overflow:auto;padding:6px 12px;border-radius:14px}
+#log li:not(:first-child){display:flex}#log li{font-size:14px;padding:4px 0}
+.mn{width:min(820px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 32px;align-items:center}
+.mlogo{grid-template-columns:repeat(2,56px);gap:8px}
+#menu h2{font-size:34px}.tag{font-size:15px}
+.mbtn{min-height:50px;font-size:17px}
+#endDlg .db{padding:16px 20px}#endDlg .t{width:52px;height:52px;margin-bottom:8px}#endDlg h2{font-size:26px}
+.stand{margin:10px 0 0;gap:5px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-<h1><span class="logo"><i class="t" style="--tc:var(--pk)"></i><i class="t" style="--tc:var(--gr)"></i><i class="t" style="--tc:var(--or)"></i><i class="t" style="--tc:var(--bl)"></i></span>BG27 Tile Go</h1>
+<h1><span class="logo"><i class="t" style="--tc:var(--pk)"></i><i class="t" style="--tc:var(--gr)"></i><i class="t" style="--tc:var(--or)"></i><i class="t" style="--tc:var(--bl)"></i></span><span class="ttl">BG27 Tile Go</span></h1>
 <button class="ib" id="menuB" type="button" aria-label="Main menu" title="Main menu"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
 <button class="ib" id="undoB" type="button" aria-label="Undo your last move" title="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-4"/></svg></button>
 <button class="ib" id="helpB" type="button" aria-label="Rules and help" title="Rules"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8"/><path d="M12 17.2h.01"/></svg></button>
 <button class="ib" id="setB" type="button" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
-<section id="menu" hidden><div class="mn">
+<section id="menu" hidden><div class="mn"><div class="mL">
 <div class="mlogo"><i class="t" style="--tc:var(--pk)"></i><i class="t" style="--tc:var(--gr)"></i><i class="t" style="--tc:var(--or)"></i><i class="t" style="--tc:var(--bl)"></i></div>
 <h2>BG27 Tile Go</h2>
 <p class="tag" id="mTag">Five in a row wins the round. First to 30 points wins the match.</p>
+</div><div class="mR">
 <div id="mCont"></div>
 <button class="mbtn go" id="mNew" type="button">New match</button>
 <div class="msub" id="mSum"></div>
 <div class="mrow"><button class="mbtn" id="mHelp" type="button">How to play</button><button class="mbtn" id="mSet" type="button">Settings</button></div>
 <p class="rec" id="mOff" hidden>✓ Saved on this device: plays offline</p>
 <p class="rec" id="mRec"></p>
-</div></section>
+</div></div></section>
 <div id="turn" role="status" aria-live="polite"></div>
 <main>
 <div id="stage"><div id="board"></div></div>
@@ -507,10 +572,10 @@ function render(){
     if(th.size){const q=[...th.values()][0];sub=`<strong>Block ${cn(q)}!</strong> It can make five on the red square`}
   }
   if(S.phase==='move'&&!over)sub+=` · move ${Math.floor(S.mr/np())+1} of ${ROUNDS}`;
-  if(!over)sub+=` · round ${m.round}, first to ${m.target}`;
+  if(!over)sub+=`<span class="rsub"> · round ${m.round}, first to ${m.target}</span>`;
   const order=over?'':'<span class="order">Next'+[1,2,3].slice(0,np()-1).map(j=>{const i=(S.turn+j)%np();return`<span class="t" style="--tc:${COL[S.pl[i].c].c};--pc:${pc}"></span>`}).join('')+'</span>';
   const t=$('#turn');t.style.setProperty('--pc',pc);
-  t.innerHTML=(over&&S.res<0?'<span class="t" style="--tc:#a8adbf"></span>':tile(S.pl[shown].c))+`<div class="tx"><b>${title}</b><small>${sub}</small></div>`+order+(over?`<button id="again" type="button">${m.over?'New match':'Next round'}</button>`:'');
+  t.innerHTML=(over&&S.res<0?'<span class="t" style="--tc:#a8adbf"></span>':tile(S.pl[shown].c))+`<div class="tx"><b>${title}</b><small>${sub}</small></div>`+order+(over?'':`<span class="rd">Round ${m.round}<small>to ${m.target}</small></span>`)+(over?`<button id="again" type="button">${m.over?'New match':'Next round'}</button>`:'');
   $('#logL').innerHTML=S.log.length?S.log.map(l=>`<li${l.h?' class="hot"':''}>${l.c>=0?tile(l.c):''}<span>${l.t}</span></li>`).join(''):'<li class="em">Moves appear here as each player takes a turn.</li>';
   $('#undoB').disabled=!hist.length;
   drawBoard();
@@ -523,7 +588,7 @@ function drawBoard(){
   while(x1-x0<4){x0--;if(x1-x0<4)x1++}
   while(y1-y0<4){y0--;if(y1-y0<4)y1++}
   const cols=x1-x0+1,rows=y1-y0+1;
-  const s=Math.max(36,Math.min(120,Math.floor((st.clientWidth-28)/cols),Math.floor((st.clientHeight-28)/rows)));
+  const s=Math.max(st.clientWidth<520||st.clientHeight<420?30:36,Math.min(120,Math.floor((st.clientWidth-28)/cols),Math.floor((st.clientHeight-28)/rows)));
   size=s;
   const me=S.pl[S.turn],human=!me.ai&&S.phase!=='over';
   b.style.setProperty('--s',s+'px');b.style.setProperty('--cur',COL[me.c].c);
@@ -612,7 +677,7 @@ function hideMenu(){inMenu=false;$('#menu').hidden=true;document.body.classList.
 function askNew(){const m=S&&S.match;if(m&&!m.over&&(m.round>1||Object.keys(S.tiles).length))$('#newDlg').showModal();else{inMenu=false;$('#menu').hidden=true;document.body.classList.remove('inmenu');newMatch()}}
 
 /* ---------- help guide ---------- */
-const SHOT_SIZE={"players":[306,304],"place":[462,462],"block":[544,392],"threat":[390,581],"aim":[390,760],"win":[544,392],"move":[460,460],"buttons":[220,64],"settings":[560,430]};
+const SHOT_SIZE={"players":[306,304],"place":[462,462],"block":[544,392],"threat":[390,553],"aim":[390,760],"win":[544,392],"move":[460,460],"buttons":[220,64],"settings":[560,430]};
 function drawHelp(){
   const steps=[
     ['Everyone gets 15 tiles','Four colours: pink, green, orange and blue. You play one colour and the computer plays the others. Each player card shows your points and tiles left; the highlighted card is whose turn it is.','players','The four player cards at the start of a game'],

@@ -1,7 +1,7 @@
 // Offline support. On the first visit every file the game needs is saved, including the help screenshots and fonts.
 // The game itself runs entirely on the device (the AI included), so it plays fully offline.
 // Files of this site: network first (updates show at once), saved copy when offline. Fonts: saved copy first.
-const CACHE='bg27-v2';
+const CACHE='bg27-v3';
 const FILES=["./", "index.html", "manifest.webmanifest", "help/aim-dark.webp", "help/aim-light.webp", "help/block-dark.webp", "help/block-light.webp", "help/buttons-dark.webp", "help/buttons-light.webp", "help/move-dark.webp", "help/move-light.webp", "help/place-dark.webp", "help/place-light.webp", "help/players-dark.webp", "help/players-light.webp", "help/settings-dark.webp", "help/settings-light.webp", "help/threat-dark.webp", "help/threat-light.webp", "help/win-dark.webp", "help/win-light.webp", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/icon.svg"];
 const FONT_CSS='https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap';
 // Fonts are saved too (best effort): without them the game still works offline, in the device's own font.
